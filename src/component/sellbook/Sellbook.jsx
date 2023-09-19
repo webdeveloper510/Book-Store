@@ -1,5 +1,5 @@
 
-import React from 'react'
+import React, { useState } from 'react'
 import { Header } from '../header/Header'
 import { Breadcrumb } from 'react-bootstrap'
 import Container from 'react-bootstrap/Container';
@@ -20,9 +20,20 @@ import sellbook from'../assests/sellbook/textbook.jpg'
 import sell2 from'../assests/sellbook/sell2.webp'
 import seller1 from'../assests/sellbook/seller1.webp'
 import { Showcase } from '../showcasebox/Showcase';
+import { AddBook } from './Addbook';
 export const Sellbook = () => {
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
+    const [showDiv, setShowDiv] = useState(false);
+  // Step 3: Function to open the popup
+  const handleOpenPopup = () => {
+    setIsPopupOpen(true);
+  };
+  const toggleDiv = () => {
+    setShowDiv(!showDiv);
+  };
+
   return (
-    <div> <Header></Header>
+    <div> 
     <header className='page-header'>
     <Container>
       <div className='page-title'>
@@ -84,7 +95,7 @@ export const Sellbook = () => {
 </div>
     <div className="book-heading-border"></div></div>
 
-    <div class="button-container"><div class="books"> <NavLink className="btn-round" to="/">View my books</NavLink></div><div class="read"><NavLink className="btn-round" to="/">Read More</NavLink></div></div>
+    <div class="button-container"><div class="books"> <NavLink className="btn-round" to="/">View my books</NavLink></div><div class="read"><NavLink className="btn-round" to="/add-book">Add My Books</NavLink></div></div>
     </div>
     </div>
                 </Col>
@@ -215,8 +226,16 @@ and choose the highest offer
     
                             </Container>
         </div>
+        {showDiv && (
+        <div>
+          <h2>Div Content</h2>
+          <p>This is the content of the div.</p>
+        </div>
+      )}
                         </div>
-            <Footer></Footer>			
+
+            <Footer></Footer>	
+      
     </div>
   )
 }
